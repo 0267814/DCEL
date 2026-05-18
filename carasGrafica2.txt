@@ -1,0 +1,6 @@
+Total de caras: 4
+Nombre	Tipo	Externo	Internos
+CARA_1	Interna (Solido)	layer03_s22p	None
+CARA_2	Interna (Solido)	layer03_s12	None
+CARA_3	Interna (Solido)	layer03_s21pp	None
+CARA_EXTERNA_INF	Exterior Infinita	None	layer03_s11

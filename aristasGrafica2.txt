@@ -1,0 +1,22 @@
+Total de aristas: 20
+Nombre	Origen	Destino	Pareja	Cara	Sigue	Antes
+layer03_s11	p1	p2	layer03_s12	CARA_EXTERNA_INF	layer03_s21p	layer03_s31pp
+layer03_s12	p2	p1	layer03_s11	CARA_2	layer03_s32p	layer03_s22pp
+layer03_s21p	p2	x2	layer03_s22pp	CARA_EXTERNA_INF	layer04_s61pp	layer03_s11
+layer03_s22pp	x2	p2	layer03_s21p	CARA_2	layer03_s12	layer04_s61p
+layer03_s21pp	x2	p3	layer03_s22p	CARA_3	layer03_s31p	layer04_s62p
+layer03_s22p	p3	x2	layer03_s21pp	CARA_1	layer04_s62pp	layer03_s32pp
+layer03_s31p	p3	x1	layer03_s32pp	CARA_3	layer04_s52pp	layer03_s21pp
+layer03_s32pp	x1	p3	layer03_s31p	CARA_1	layer03_s22p	layer04_s52p
+layer03_s31pp	x1	p1	layer03_s32p	CARA_EXTERNA_INF	layer03_s11	layer04_s51p
+layer03_s32p	p1	x1	layer03_s31pp	CARA_2	layer04_s51pp	layer03_s12
+layer04_s41	p4	p5	layer04_s42	CARA_EXTERNA_INF	layer04_s51p	layer04_s61pp
+layer04_s42	p5	p4	layer04_s41	CARA_3	layer04_s62p	layer04_s52pp
+layer04_s51p	p5	x1	layer04_s52pp	CARA_EXTERNA_INF	layer03_s31pp	layer04_s41
+layer04_s52pp	x1	p5	layer04_s51p	CARA_3	layer04_s42	layer03_s31p
+layer04_s51pp	x1	p6	layer04_s52p	CARA_2	layer04_s61p	layer03_s32p
+layer04_s52p	p6	x1	layer04_s51pp	CARA_1	layer03_s32pp	layer04_s62pp
+layer04_s61p	p6	x2	layer04_s62pp	CARA_2	layer03_s22pp	layer04_s51pp
+layer04_s62pp	x2	p6	layer04_s61p	CARA_1	layer04_s52p	layer03_s22p
+layer04_s61pp	x2	p4	layer04_s62p	CARA_EXTERNA_INF	layer04_s41	layer03_s21p
+layer04_s62p	p4	x2	layer04_s61pp	CARA_3	layer03_s21pp	layer04_s42
