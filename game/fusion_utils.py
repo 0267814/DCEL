@@ -73,19 +73,31 @@ def area_poligono(puntos):
 def punto_en_poligono(p, poligono, incluir_borde=True):
     if len(poligono) < 3:
         return False
-    if p.x < min(q.x for q in poligono) - EPS or p.x > max(q.x for q in poligono) + EPS:
+
+    x, y = p.x, p.y
+
+    # Bounding box
+    if x < min(q.x for q in poligono) - EPS or x > max(q.x for q in poligono) + EPS:
         return False
-    if p.y < min(q.y for q in poligono) - EPS or p.y > max(q.y for q in poligono) + EPS:
+    if y < min(q.y for q in poligono) - EPS or y > max(q.y for q in poligono) + EPS:
         return False
-    dentro, j = False, len(poligono) - 1
-    for i, a in enumerate(poligono):
-        b = poligono[j]
-        if punto_en_segmento(p, a, b):
+
+    dentro = False
+    j = len(poligono) - 1
+
+    for i in range(len(poligono)):
+        p1, p2 = poligono[i], poligono[j]
+
+        if punto_en_segmento(p, p1, p2):
             return incluir_borde
-        if (a.y > p.y) != (b.y > p.y):
-            x = (b.x - a.x) * (p.y - a.y) / (b.y - a.y + EPS) + a.x
-            dentro = not dentro if p.x < x else dentro
+
+        # Ray casting exacto y libre de errores de flotantes
+        if (p1.y > y) != (p2.y > y):
+            x_interseccion = (p2.x - p1.x) * (y - p1.y) / (p2.y - p1.y) + p1.x
+            if x < x_interseccion:
+                dentro = not dentro
         j = i
+
     return dentro
 
 
@@ -160,6 +172,7 @@ def _registrar_extremo(puntos, extremos, punto, nombre):
 
 
 def partir_aristas(capa, segmentos, mapa):
+    creados = set()  # Historial para purgar superposiciones
     for seg in segmentos:
         cortes = sorted(seg["cortes"].values(), key=lambda p: parametro(p, seg["p1"], seg["p2"]))
         puntos = []
@@ -168,7 +181,15 @@ def partir_aristas(capa, segmentos, mapa):
                 puntos.append(p)
         total = len(puntos) - 1
         for i in range(total):
-            _crear_par_aristas(capa, seg, mapa, puntos, i, total)
+            # Extraemos la clave geométrica única del sub-segmento
+            cp1 = clave_punto(puntos[i])
+            cp2 = clave_punto(puntos[i + 1])
+            clave_sub = tuple(sorted([cp1, cp2]))
+
+            # Fusión real: si otra capa ya generó este borde, lo compartimos (NO lo duplicamos)
+            if clave_sub not in creados:
+                creados.add(clave_sub)
+                _crear_par_aristas(capa, seg, mapa, puntos, i, total)
 
 
 def _crear_par_aristas(capa, seg, mapa, puntos, i, total):

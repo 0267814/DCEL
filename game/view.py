@@ -29,8 +29,13 @@ def _transformador(capa, ancho, alto):
 
 
 def _caras_render(capa):
-    colores = [(174, 214, 241), (169, 223, 191), (249, 231, 159),
-               (245, 203, 167), (210, 180, 222), (163, 228, 215)]
+    # Ampliamos la paleta para que no se repitan los colores fácilmente y no te confundas
+    colores = [
+        (174, 214, 241), (169, 223, 191), (249, 231, 159),
+        (245, 203, 167), (210, 180, 222), (163, 228, 215),
+        (255, 182, 193), (255, 228, 181), (152, 251, 152),
+        (176, 224, 230), (221, 160, 221), (240, 230, 140)
+    ]
     items = []
     caras = [c for c in capa.caras.values() if not c.es_exterior and c.externo]
     for i, cara in enumerate(caras):
@@ -106,17 +111,16 @@ def _dibujar_cara(pg, pantalla, item, pintadas, fondo, a_pantalla):
     puntos = [a_pantalla(p.x, p.y) for p in item["puntos"]]
     color = pintadas.get(item["nombre"])
 
-    # Dibuja con el color de selección si existe, si no, usa el color base sólido
     color_a_pintar = color if color else item["color"]
     pg.draw.polygon(pantalla, color_a_pintar, puntos)
 
-    # Dibuja el contorno negro
     pg.draw.polygon(pantalla, (0, 0, 0), puntos, 2)
 
     # Dibuja los huecos interiores
     for hueco in item["huecos"]:
         hp = [a_pantalla(p.x, p.y) for p in hueco]
-        pg.draw.polygon(pantalla, fondo, hp)
+        # CAMBIO: Los huecos se pintan siempre de blanco, ya no dependen de la variable 'fondo'
+        pg.draw.polygon(pantalla, (255, 255, 255), hp)
         pg.draw.polygon(pantalla, (255, 0, 0), hp, 2)
 
 
