@@ -105,8 +105,15 @@ def _dibujar(pg, pantalla, capa, caras, pintadas, a_pantalla, titulo, fuente):
 def _dibujar_cara(pg, pantalla, item, pintadas, fondo, a_pantalla):
     puntos = [a_pantalla(p.x, p.y) for p in item["puntos"]]
     color = pintadas.get(item["nombre"])
-    pg.draw.polygon(pantalla, color, puntos) if color else _poligono_alpha(pg, pantalla, puntos, item["color"], .35)
+
+    # Dibuja con el color de selección si existe, si no, usa el color base sólido
+    color_a_pintar = color if color else item["color"]
+    pg.draw.polygon(pantalla, color_a_pintar, puntos)
+
+    # Dibuja el contorno negro
     pg.draw.polygon(pantalla, (0, 0, 0), puntos, 2)
+
+    # Dibuja los huecos interiores
     for hueco in item["huecos"]:
         hp = [a_pantalla(p.x, p.y) for p in hueco]
         pg.draw.polygon(pantalla, fondo, hp)

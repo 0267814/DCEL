@@ -1,6 +1,6 @@
-Archivo de caras
+Archivo de caras LAYER04
 #######################
 Nombre  Interno Externo
 #######################
-f3      [s41]   None
-f4      None    s42
+f1_out	[s41]	None
+f1	None	s41_twin

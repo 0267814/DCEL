@@ -1,10 +1,14 @@
-Archivo de aristas
+Archivo de aristas layer04
 #############################################
-Nombre  Origen  Pareja  Cara    Sigue   Antes
+Nombre  	Origen  Pareja  	Cara    Sigue   	Antes
 #############################################
-s41     p4      s42     f3      s51     s61
-s42     p5      s41     f4      s62     s52
-s51     p5      s52     f3      s61     s41
-s52     p6      s51     f4      s42     s62
-s61     p6      s62     f3      s41     s51
-s62     p4      s61     f4      s52     s42
+s41		P1	s41_twin	f1_out	s42		s45
+s42		P2	s42_twin	f1_out	s43		s41
+s43		P3	s43_twin	f1_out	s44		s42
+s44		P4	s44_twin	f1_out	s45		s43
+s45		P5	s45_twin	f1_out	s41		s44
+s41_twin	P2	s41		f1	s45_twin	s42_twin
+s42_twin	P3	s42		f1	s41_twin	s43_twin
+s43_twin	P4	s43		f1	s42_twin	s44_twin
+s44_twin	P5	s44		f1	s43_twin	s45_twin
+s45_twin	P1	s45		f1	s44_twin	s41_twin

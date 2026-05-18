@@ -1,7 +1,9 @@
-Archivo de vértices
+Archivo de vértices Layer04
 #################################
 Nombre  x       y       Incidente
 #################################
-p4      10      10      s41
-p5      10      0       s51
-p6      2       5       s61
+P1	0	4	s41
+P2	0	0	s42
+P3	-4	0	s43
+P4	-4	4	s44
+P5	-2	2	s45

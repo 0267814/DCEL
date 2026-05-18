@@ -1,6 +1,6 @@
-Archivo de caras
+Archivo de caras LAYER03
 #######################
 Nombre  Interno Externo
 #######################
-f1      [s11]   None
-f2      None    s12
+f1_out	[s31]	None
+f1	None	s31_twin
